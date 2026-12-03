@@ -61,7 +61,7 @@ function repairBold(md) {
 function cleanYuque(md) {
   md = md.replace(/<!--[\s\S]*?-->/g, "");
   md = unwrapFonts(md);
-  md = md.replace(/<\/?(?:u|span)[^>]*>/gi, "");
+  md = md.replace(/<\/?(?:u|span)\b[^>]*>/gi, "");
   md = repairBold(md);
   // Numbered Yuque sections → headings at H3 (same band as typical Yuque chapters).
   // Only a single bold run on the line (e.g. `1. **Scope**`), not answer lists like

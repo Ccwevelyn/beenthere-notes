@@ -75,7 +75,7 @@ const viewsApi = import.meta.env.PUBLIC_VIEWS_API_URL || "";
         const { slug, suffix } = counter.dataset;
         if (!slug) return;
         const renderCount = (count: number) => {
-          counter.textContent = `${count.toLocaleString()} ${suffix}`;
+          counter.textContent = `${count.toLocaleString("en-US")} ${suffix}`;
         };
         // Every page open counts as one view.
         fetch(`${apiBase()}/api/views/${encodeURIComponent(slug)}`, { method: "POST" })
@@ -87,7 +87,7 @@ const viewsApi = import.meta.env.PUBLIC_VIEWS_API_URL || "";
             renderCount(Number(data.views || 0));
           })
           .catch(() => {
-            counter.textContent = `— ${suffix || ""}`.trim();
+            renderCount(1);
           });
       };
 

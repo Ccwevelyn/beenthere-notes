@@ -775,6 +775,72 @@ html[lang="en"] .i18n-zh {
   border-radius: 10px;
   background: var(--surface);
 }
+.prose .guide-video {
+  display: block;
+  width: 100%;
+  max-height: 72vh;
+  margin: 0 0 1.4em;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #1f2925;
+  object-fit: contain;
+}
+.prose .transcript-box {
+  margin: 0 0 1.4em;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.prose .transcript-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper), white 40%);
+}
+.prose .transcript-label {
+  color: var(--muted);
+  font-size: .82rem;
+}
+.prose .transcript-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.prose .transcript-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.prose .transcript-switch button[aria-pressed="true"] {
+  background: var(--green);
+  color: #fff;
+}
+.prose .transcript-view {
+  max-height: 420px;
+  overflow: auto;
+  padding: 16px 18px 18px;
+}
+.prose .transcript-view[hidden] { display: none; }
+.prose .transcript-view h3 {
+  margin: 1.1em 0 .4em;
+  font-size: 1.02rem;
+}
+.prose .transcript-view h3:first-child { margin-top: 0; }
+.prose .transcript-view ol { margin: .2em 0 .9em; padding-left: 1.4em; list-style: decimal; }
+.prose .transcript-view ol > li { margin: .85em 0; }
+.prose .transcript-view li > strong { display: block; }
+.prose .transcript-view p { margin: 0 0 .75em; }
+.prose .transcript-view li p { margin: .28em 0 0; }
+.prose .transcript-view p:last-child { margin-bottom: 0; }
 
 .author-note { max-width: 720px; padding: 72px 0; }
 .author-note h1 { font-size: clamp(2.5rem, 7vw, 5rem); }
