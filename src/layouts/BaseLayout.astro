@@ -69,6 +69,27 @@ const viewsApi = import.meta.env.PUBLIC_VIEWS_API_URL || "";
 
       const apiBase = () => (document.body.dataset.api || "").replace(/\/$/, "");
 
+      const bindTranscript = () => {
+        document.querySelectorAll<HTMLElement>("[data-transcript-box]").forEach((box) => {
+          if (box.dataset.bound === "true") return;
+          box.dataset.bound = "true";
+          const buttons = [...box.querySelectorAll<HTMLButtonElement>("[data-transcript]")];
+          const views = [...box.querySelectorAll<HTMLElement>("[data-pane]")];
+          const setLang = (lang: string) => {
+            buttons.forEach((button) => {
+              button.setAttribute("aria-pressed", button.dataset.transcript === lang ? "true" : "false");
+            });
+            views.forEach((view) => {
+              view.hidden = view.dataset.pane !== lang;
+            });
+          };
+          setLang(document.documentElement.lang === "en" ? "en" : "zh");
+          buttons.forEach((button) => {
+            button.addEventListener("click", () => setLang(button.dataset.transcript || "zh"));
+          });
+        });
+      };
+
       const bindViews = () => {
         const counter = document.querySelector<HTMLElement>("#view-count");
         if (!counter) return;
@@ -215,6 +236,7 @@ const viewsApi = import.meta.env.PUBLIC_VIEWS_API_URL || "";
       const enhancePage = () => {
         bindToc();
         bindViews();
+        bindTranscript();
         bindConsole();
         bindDocxViewer();
         bindXlsxViewer();
