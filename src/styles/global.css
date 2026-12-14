@@ -41,11 +41,61 @@ button, input, select, textarea { font: inherit; }
 .lang-link { border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; }
 
 main { min-height: calc(100vh - 150px); }
-.hero { padding: 86px 0 66px; border-bottom: 1px solid var(--line); }
+.hero { padding: 86px 0 28px; border-bottom: 1px solid var(--line); }
 .eyebrow { margin: 0 0 14px; color: var(--green); font-weight: 600; font-size: .82rem; letter-spacing: .13em; text-transform: uppercase; }
 h1, h2, h3, p { margin-top: 0; }
 h1 { max-width: 760px; margin-bottom: 18px; font-size: clamp(2.7rem, 7vw, 5.5rem); line-height: .98; letter-spacing: -.065em; }
 .hero-copy { max-width: 620px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+.intro-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 28px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+.intro-bar:hover { border-color: var(--green); background: var(--green-soft); }
+.intro-dialog {
+  width: min(960px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(31, 41, 37, .28);
+}
+.intro-dialog::backdrop { background: rgba(31, 41, 37, .55); }
+.intro-dialog-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+}
+.intro-dialog-bar p { margin: 0; font-weight: 700; }
+.intro-dialog-bar button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  background: transparent;
+  cursor: pointer;
+}
+.intro-dialog-bar button:hover { border-color: var(--green); color: var(--green); }
+.intro-video {
+  display: block;
+  width: 100%;
+  max-height: min(72vh, 640px);
+  background: #111;
+}
 .grade-message {
   max-width: 720px;
   margin: 0;
@@ -890,7 +940,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted)
   .nav { min-height: 62px; gap: 14px; }
   .nav-links { gap: 12px; font-size: .82rem; }
   .nav-years { display: none; }
-  .hero { padding: 58px 0 44px; }
+  .hero { padding: 58px 0 20px; }
   .grid, .two-grid, .content-columns, .stats { grid-template-columns: 1fr; }
   .card { border-right: 0; border-bottom: 1px solid var(--line); }
   .card:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line); }

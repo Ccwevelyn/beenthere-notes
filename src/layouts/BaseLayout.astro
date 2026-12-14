@@ -90,6 +90,27 @@ const viewsApi = import.meta.env.PUBLIC_VIEWS_API_URL || "";
         });
       };
 
+      const bindCourseIntro = () => {
+        const open = document.querySelector<HTMLButtonElement>("[data-course-intro]");
+        const dialog = document.querySelector<HTMLDialogElement>("[data-course-intro-dialog]");
+        if (!open || !dialog || open.dataset.bound === "true") return;
+        open.dataset.bound = "true";
+        const video = dialog.querySelector("video");
+        const close = () => {
+          video?.pause();
+          dialog.close();
+        };
+        open.addEventListener("click", () => {
+          dialog.showModal();
+          video?.play().catch(() => {});
+        });
+        dialog.querySelector("[data-course-intro-close]")?.addEventListener("click", close);
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) close();
+        });
+        dialog.addEventListener("close", () => video?.pause());
+      };
+
       const bindViews = () => {
         const counter = document.querySelector<HTMLElement>("#view-count");
         if (!counter) return;
@@ -237,6 +258,7 @@ const viewsApi = import.meta.env.PUBLIC_VIEWS_API_URL || "";
         bindToc();
         bindViews();
         bindTranscript();
+        bindCourseIntro();
         bindConsole();
         bindDocxViewer();
         bindXlsxViewer();
