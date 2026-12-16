@@ -15,7 +15,7 @@ order: 10
 published: true
 ---
 
-<video class="guide-video" controls playsinline preload="metadata" src="/uploads/application-progress.mp4?v=4"></video>
+<video class="guide-video" controls playsinline preload="metadata" src="/uploads/application-progress-skill.mp4"></video>
 
 <div class="i18n-zh">
 
@@ -114,7 +114,7 @@ published: true
 
 <div class="i18n-en">
 
-The video is in Chinese. It goes through five parts.
+The video is in English. The notes below go through five parts.
 
 1. **Collecting information.** After the school list is fixed, each programme gets a deadline, the language rule (a waiver, IELTS, or TOEFL), other tests such as the GRE, how many recommenders and whether they are academic or professional, document requirements such as transcripts, rank, and a writing sample, and the essay prompt. Word count, font size, typeface, and the final files to submit belong here too.
 2. **Tracking progress.** One sheet holds the link, school, programme, submission, references, interview, status, deadline, notes, and fee.
