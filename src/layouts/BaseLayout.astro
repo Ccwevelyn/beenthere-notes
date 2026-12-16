@@ -90,6 +90,43 @@ const viewsApi = import.meta.env.PUBLIC_VIEWS_API_URL || "";
         });
       };
 
+      const bindCopy = () => {
+        const lang = document.documentElement.lang === "en" ? "en" : "zh";
+        const idle = lang === "en" ? "Copy" : "复制";
+        const done = lang === "en" ? "Copied" : "已复制";
+        document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+          if (button.dataset.bound === "true") return;
+          button.dataset.bound = "true";
+          button.textContent = idle;
+          button.addEventListener("click", async () => {
+            const bodies = [...(button.closest(".copy-card")?.querySelectorAll<HTMLElement>(".copy-card-body") ?? [])];
+            const body = bodies.find((node) => getComputedStyle(node).display !== "none") ?? bodies[0];
+            const text = body?.textContent?.trim() || "";
+            let ok = false;
+            try {
+              await navigator.clipboard.writeText(text);
+              ok = true;
+            } catch {
+              const area = document.createElement("textarea");
+              area.value = text;
+              area.setAttribute("readonly", "");
+              area.style.position = "fixed";
+              area.style.left = "-9999px";
+              document.body.appendChild(area);
+              area.select();
+              ok = document.execCommand("copy");
+              area.remove();
+            }
+            button.textContent = ok ? done : lang === "en" ? "Copy failed" : "复制失败";
+            if (ok) {
+              window.setTimeout(() => {
+                button.textContent = idle;
+              }, 1600);
+            }
+          });
+        });
+      };
+
       const bindCourseIntro = () => {
         const open = document.querySelector<HTMLButtonElement>("[data-course-intro]");
         const dialog = document.querySelector<HTMLDialogElement>("[data-course-intro-dialog]");
@@ -258,6 +295,7 @@ const viewsApi = import.meta.env.PUBLIC_VIEWS_API_URL || "";
         bindToc();
         bindViews();
         bindTranscript();
+        bindCopy();
         bindCourseIntro();
         bindConsole();
         bindDocxViewer();

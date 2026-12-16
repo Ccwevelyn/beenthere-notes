@@ -22,8 +22,14 @@ const applicationEntries = gradeId === "application"
       .filter((entry) => entry.data.published && entry.data.course === "application")
       .sort(sortNotesByDisplayOrder)
   : [];
-const applicationVideos = applicationEntries.filter((entry) => entry.id.endsWith("-video"));
-const applicationArticles = applicationEntries.filter((entry) => !entry.id.endsWith("-video"));
+const featuredVideoId = "2026-12-15-application-progress";
+const applicationVideos = [
+  ...applicationEntries.filter((entry) => entry.id === featuredVideoId),
+  ...applicationEntries.filter((entry) => entry.id.endsWith("-video"))
+];
+const applicationArticles = applicationEntries.filter(
+  (entry) => !entry.id.endsWith("-video") && entry.id !== featuredVideoId
+);
 const postPath = (entryId: string) => `/${lang}/posts/${entryId}/`;
 ---
 
@@ -55,7 +61,8 @@ const postPath = (entryId: string) => `/${lang}/posts/${entryId}/`;
           {applicationVideos.length ? applicationVideos.map((entry) => {
             const item = localizedNoteCopy(entry, lang);
             return (
-              <a class="article-link" href={postPath(entry.id)}>
+              <a class:list={["article-link", { "is-new": entry.id === featuredVideoId }]} href={postPath(entry.id)}>
+                {entry.id === featuredVideoId && <span class="new-ribbon">NEW</span>}
                 <h3>{item.title}</h3>
                 {item.description.trim() && <p class="meta">{item.description}</p>}
               </a>
